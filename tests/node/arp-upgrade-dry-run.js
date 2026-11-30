@@ -22,7 +22,7 @@
 //   --domain <domain>             required: CEDAR is https://resource.<domain>
 //   --home-user "CEDAR Admin"     whose home holds the folder and Versions
 //   --from 6.9.0                  the version the folder is (or is published as)
-//   --targets 6.10,6.11,6.12.1    the versions to upgrade to
+//   --targets 6.10.1,6.11,6.12.1    the versions to upgrade to
 //   --work-dir <dir>              default tests/node/work/<timestamp>
 //   --source-dir <dir>            read a saved home folder instead of CEDAR
 //   --official-dir <dir>          read <dir>/<tag>/*.tsv instead of GitHub
@@ -57,7 +57,7 @@ const ENV_FILE = loadEnv();
 
 const CONVERT_URL = process.env.ARP_CONVERT_URL || 'https://repo.researchdata.hu/api/arp/convertTsvToCedarTemplate';
 const CHECK_URL = process.env.ARP_CHECK_URL || 'https://repo.researchdata.hu/api/arp/checkCedarTemplate';
-const DEFAULT_TARGETS = '6.10,6.11,6.12.1';
+const DEFAULT_TARGETS = '6.10.1,6.11,6.12.1';
 
 // ---------- small helpers ----------
 

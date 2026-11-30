@@ -352,11 +352,11 @@ function createChecks(store, merge) {
                 return change.kind === 'restrictedLiterals' && change.name === 'language';
             }), '6.9.0 keeps only the allowed citation languages');
         }
-        const v610 = at('6.10.0');
+        const v610 = at('6.10.1');
         const v611 = at('6.11.0');
         const v612 = at('6.12.1');
-        check(v610 && v610.blocks.length === 0, '6.10 changes no existing block');
-        check(v610 && v610.missingTemplates.includes('review'), '6.10 lists review as a block without a template');
+        check(v610 && v610.blocks.length === 0, '6.10.1 changes no existing block');
+        check(v610 && v610.missingTemplates.includes('review'), '6.10.1 lists review as a block without a template');
         const geospatial = v611 && v611.blocks.find(function (block) { return block.block === 'geospatial'; });
         check(geospatial && geospatial.applied.some(function (change) { return change.kind === 'addedField'; }),
             '6.11 adds the new geospatial fields');

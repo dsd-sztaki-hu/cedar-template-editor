@@ -23,3 +23,5 @@ tests/env.js
 tests/config/test-env.js
 tests/node/work/
 tests/node/.env
+tests/node/.env.live
+tests/node/.env.local

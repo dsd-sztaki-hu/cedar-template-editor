@@ -8,7 +8,7 @@
 //   npm run test:arp-upgrade
 //
 // The TSVs are checked in under tests/node/fixtures/arp-upgrade. official/ holds
-// the IQSS/dataverse metadata blocks at tags v6.9, v6.10, v6.11 and v6.12.1.
+// the IQSS/dataverse metadata blocks at tags v6.9, v6.10.1, v6.11 and v6.12.1.
 // arp/6.9 holds the live ARP blocks exported from CEDAR, which the upgrade
 // starts from as the 6.9.0 templates. Each distinct TSV is converted once
 // by the local ARP Dataverse (ARP_CONVERT_URL, default
@@ -45,15 +45,15 @@
 //   the embedded one. The upgrade makes no standalone field resources.
 // - Field order follows official v6.12.1 when ARP had not reordered the shared
 //   names. Otherwise the ARP order of those names stays.
-// - Preview reports no edits for 6.10, the new geospatial fields for 6.11, and
+// - Preview reports no edits for 6.10.1, the new geospatial fields for 6.11, and
 //   the citation value Translator for 6.12.1. review and the rubric block are
 //   listed as missing, and no template is created for them.
-// - The folder is published as 6.12.1. Versions/Public/Dataverse holds 6.9.0, 6.10.0 and
+// - The folder is published as 6.12.1. Versions/Public/Dataverse holds 6.9.0, 6.10.1 and
 //   6.11.0. schema:identifier is still the block name.
 //
 // How to read the output. One line per block, then a summary:
 //
-//   Run: 6.9.0 (citation language 7516 removed, 422 kept), 6.10.0, 6.11.0, 6.12.1
+//   Run: 6.9.0 (citation language 7516 removed, 422 kept), 6.10.1, 6.11.0, 6.12.1
 //   citation: 84 ARP fields, 0 new official fields
 //   geospatial: 11 ARP fields, 27 new official fields
 //   Restricted values: citation language 6.9.0: 422, ... 6.12.1: 422
@@ -73,7 +73,7 @@
 //
 // The generated CEDAR resources are written to
 // tests/node/fixtures/arp-upgrade/results. One folder per version: 6.9.0,
-// 6.10.0 and 6.11.0 are the archived versions, and 6.12.1 is the published
+// 6.10.1 and 6.11.0 are the archived versions, and 6.12.1 is the published
 // folder. Inside each version the layout matches an ARP export: one folder
 // per template, the template JSON in that folder, and its standalone elements
 // under elements/ (fields are embedded). Open a template JSON to see the
@@ -89,9 +89,9 @@ const {createChecks} = require('./arp-upgrade-checks');
 const FIXTURES = path.join(__dirname, 'fixtures', 'arp-upgrade');
 const CONVERT_URL = process.env.ARP_CONVERT_URL || 'http://localhost:8080/api/arp/convertTsvToCedarTemplate';
 
-const OFFICIAL_TAGS = ['v6.9', 'v6.10', 'v6.11', 'v6.12.1'];
-const TARGETS = ['6.10', '6.11', '6.12.1'];
-const TAG_OF_VERSION = {'6.9.0': 'v6.9', '6.10.0': 'v6.10', '6.11.0': 'v6.11', '6.12.1': 'v6.12.1'};
+const OFFICIAL_TAGS = ['v6.9', 'v6.10.1', 'v6.11', 'v6.12.1'];
+const TARGETS = ['6.10.1', '6.11', '6.12.1'];
+const TAG_OF_VERSION = {'6.9.0': 'v6.9', '6.10.1': 'v6.10.1', '6.11.0': 'v6.11', '6.12.1': 'v6.12.1'};
 
 async function main() {
     if (typeof fetch !== 'function') {
@@ -169,7 +169,7 @@ async function main() {
 
     const preview = await service.preview(root, '6.9.0', TARGETS);
     check(store.writes.count === 0, 'preview writes nothing');
-    check(preview.map(function (report) { return report.version; }).join(',') === '6.9.0,6.10.0,6.11.0,6.12.1',
+    check(preview.map(function (report) { return report.version; }).join(',') === '6.9.0,6.10.1,6.11.0,6.12.1',
         'the preview starts with 6.9.0');
     checks.checkPreview(preview);
 
@@ -192,7 +192,7 @@ async function main() {
     checks.checkRun({
         startedFromDrafts: true,
         home: 'home', root: root, blockNames: blockNames, before: before, preview: preview,
-        official69: official69, officialLatest: official612, version: '6.12.1', archived: ['6.9.0', '6.10.0', '6.11.0'],
+        official69: official69, officialLatest: official612, version: '6.12.1', archived: ['6.9.0', '6.10.1', '6.11.0'],
         restrictedValues: function (block, version) {
             const tsv = official[TAG_OF_VERSION[version]][block];
             return tsv ? service.restrictedValues(block, tsv.tsv) : {};
@@ -224,15 +224,15 @@ async function checkStoppedRun(serviceFor, merge, check, arpTemplates) {
     const archivedCount = cedar.tree(archived).length;
 
     check((await service.startOf(root, '6.9.0')).state === 'draft', 'stopped run: drafts with 6.9.0 in Versions continue');
-    const reports = await service.run({'@id': root, 'schema:name': 'Dataverse'}, '6.9.0', ['6.10']);
-    check(reports.map(function (report) { return report.version; }).join(',') === '6.10.0',
-        'stopped run: only 6.10.0 is made');
+    const reports = await service.run({'@id': root, 'schema:name': 'Dataverse'}, '6.9.0', ['6.10.1']);
+    check(reports.map(function (report) { return report.version; }).join(',') === '6.10.1',
+        'stopped run: only 6.10.1 is made');
     check(Object.keys(cedar.versionFolders('home', root)).join(',') === '6.9.0' &&
         cedar.tree(archived).length === archivedCount, 'stopped run: Versions still holds the one 6.9.0');
     check(cedar.tree(root).every(function (id) {
         const json = cedar.resources[id].json;
-        return json['bibo:status'] === 'bibo:published' && json['pav:version'] === '6.10.0';
-    }), 'stopped run: the folder is published as 6.10.0');
+        return json['bibo:status'] === 'bibo:published' && json['pav:version'] === '6.10.1';
+    }), 'stopped run: the folder is published as 6.10.1');
 }
 
 main().catch(function (error) {

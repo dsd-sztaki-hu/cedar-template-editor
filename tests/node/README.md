@@ -1,6 +1,6 @@
 # Upgrading the ARP Dataverse templates to new Dataverse versions
 
-This guide covers upgrading the ARP Dataverse templates in CEDAR (`/Public/Dataverse`) from Dataverse 6.9 to 6.10, 6.11 and 6.12.1, and checking the result.
+This guide covers upgrading the ARP Dataverse templates in CEDAR (`/Public/Dataverse`) from Dataverse 6.9 to 6.10.1, 6.11 and 6.12.1, and checking the result.
 
 The upgrade itself runs in the CEDAR UI ("ARP Upgrade to Dataverse versions"). The two scripts here make it safe:
 
@@ -15,7 +15,7 @@ Both scripts only read from CEDAR. They never create, change, publish or delete 
 |---|---|---|---|
 | 1. Dry-run | terminal | Simulates the whole upgrade and writes the expected result to a work folder | No |
 | 2. Review | work folder | You check the report and the generated templates | No |
-| 3. Upgrade to Dataverse versions | CEDAR UI | Publishes the current drafts as 6.9.0 (with only the ISO 639-2 languages in citation), then creates 6.10.0, 6.11.0 and 6.12.1, archiving each older version | **Yes** |
+| 3. Upgrade to Dataverse versions | CEDAR UI | Publishes the current drafts as 6.9.0 (with only the ISO 639-2 languages in citation), then creates 6.10.1, 6.11.0 and 6.12.1, archiving each older version | **Yes** |
 | 4. Post-check | terminal | Confirms live CEDAR matches the dry-run | No |
 
 Do not continue to the next step if a step reports a failure.
@@ -30,7 +30,7 @@ Do not continue to the next step if a step reports a failure.
   # edit tests/node/.env: replace <...> in CEDAR_API_KEY with the real key
   ```
 
-  `.env.example` explains every setting. Fill in `CEDAR_DOMAIN` too: the base domain of the live CEDAR (for the web app `https://cedar.example.org` it is `example.org`). The other defaults are the live values: folder `/Public/Dataverse`, from 6.9.0 to 6.10, 6.11 and 6.12.1, and the live ARP converter and check.
+  `.env.example` explains every setting. Fill in `CEDAR_DOMAIN` too: the base domain of the live CEDAR (for the web app `https://cedar.example.org` it is `example.org`). The other defaults are the live values: folder `/Public/Dataverse`, from 6.9.0 to 6.10.1, 6.11 and 6.12.1, and the live ARP converter and check.
   - `tests/node/.env` is git-ignored. Never commit it, and never put the key into `.env.example`.
   - The key is only sent to CEDAR. It is never printed or saved to the work folder.
   - A variable set in the shell (`export CEDAR_API_KEY=...`) or a command-line option (`--domain ...`) wins over the file.
@@ -56,9 +56,9 @@ This takes a few minutes. It works through these steps:
 2. **Checks the starting point:**
    - Every resource is either a draft or published as 6.9.0. A mix is refused.
    - Every template has a `schema:identifier`, which is its Dataverse block name, for example `citation`.
-   - `Versions/Public/Dataverse` does not yet contain 6.9.0, 6.10.0 or 6.11.0.
-3. **Downloads the official metadata blocks** of Dataverse v6.9, v6.10, v6.11 and v6.12.1 from GitHub.
-4. **Runs the UI's upgrade code, unchanged**, on the in-memory copy. The folder holds drafts, which is the case today, so it first removes every citation language that is not ISO 639-2 (see [The citation languages](#the-citation-languages)) and publishes everything as 6.9.0. Then, for each of 6.10.0, 6.11.0 and 6.12.1:
+   - `Versions/Public/Dataverse` does not yet contain 6.9.0, 6.10.1 or 6.11.0.
+3. **Downloads the official metadata blocks** of Dataverse v6.9, v6.10.1, v6.11 and v6.12.1 from GitHub.
+4. **Runs the UI's upgrade code, unchanged**, on the in-memory copy. The folder holds drafts, which is the case today, so it first removes every citation language that is not ISO 639-2 (see [The citation languages](#the-citation-languages)) and publishes everything as 6.9.0. Then, for each of 6.10.1, 6.11.0 and 6.12.1:
    - archives the current version to `Versions/Public/Dataverse/<version>` and makes draft copies,
    - merges the official changes into the drafts,
    - checks the changed templates with the live ARP template check,
@@ -74,7 +74,7 @@ This takes a few minutes. It works through these steps:
    - each new field is embedded in its template or element, like ARP's other fields; the upgrade makes no `fields` folder and no standalone field resources,
    - each new element has one standalone resource in the template's `elements/` folder.
 
-   It also checks that the folder is published as 6.12.1, that 6.9.0, 6.10.0 and 6.11.0 are archived under `Versions`, and that the archived 6.9.0 is the drafts as they were, apart from the removed languages.
+   It also checks that the folder is published as 6.12.1, that 6.9.0, 6.10.1 and 6.11.0 are archived under `Versions`, and that the archived 6.9.0 is the drafts as they were, apart from the removed languages.
 6. **Writes everything** to a new work folder.
 
 ### Reading the output
@@ -88,7 +88,7 @@ Preview 6.9.0: citation 1 changes, 0 ARP values kept
   citation: 84 ARP fields, 0 new official fields
   geospatial: 11 ARP fields, 27 new official fields
   ...
-Restricted values: citation language 6.9.0: 422, citation language 6.10.0: 422, citation language 6.11.0: 422, citation language 6.12.1: 422
+Restricted values: citation language 6.9.0: 422, citation language 6.10.1: 422, citation language 6.11.0: 422, citation language 6.12.1: 422
 CEDAR requests: {"GET":216}
 All checks passed
 Work folder: tests/node/work/2026-11-19T10-15-00
@@ -116,7 +116,7 @@ Work folder: tests/node/work/2026-11-19T10-15-00
 | `preview.json` | What the upgrade changes in each version and block: added fields and values, changed values, values kept because ARP changed them, and official changes that are never applied automatically |
 | `source/` | `/Public/Dataverse` exactly as it was read from CEDAR |
 | `official/<tag>/` | The official TSV files the run used |
-| `results/6.9.0/`, `6.10.0/`, `6.11.0/`, `6.12.1/` | The resources of each version, one folder per template, with the standalone elements under `elements/`. Fields are embedded in their template or element. |
+| `results/6.9.0/`, `6.10.1/`, `6.11.0/`, `6.12.1/` | The resources of each version, one folder per template, with the standalone elements under `elements/`. Fields are embedded in their template or element. |
 | `expected-home/` | The whole expected home folder after the upgrade: `Public/Dataverse/` (6.12.1) and `Versions/Public/Dataverse/<version>/`. The post-check compares against this. |
 | `layout.json` | Every resource of `expected-home/` with its path, type, version, status, identifier and the resource it was copied from |
 
@@ -129,7 +129,7 @@ Keep this work folder. Step 4 needs it.
 1. Open `report.txt`. It should end with `All checks passed`.
 2. Read the `Preview` lines, or `preview.json` for details. Today they say:
    - **6.9.0:** citation keeps only the ISO 639-2 languages (7,516 removed, 422 kept) before the drafts are published.
-   - **6.10.0:** no changes. There is no template for the new `review` block, and none is created.
+   - **6.10.1:** no changes. There is no template for the new `review` block, and none is created. (The v6.10.1 blocks have the same content as v6.10. Only `biomedical`, `customGSD`, `custom_hbgdki` and `review` differ, by their Windows line endings.)
    - **6.11.0:** geospatial gains the new official fields. There is no template for the rubric block.
    - **6.12.1:** citation's `contributorType` gains the value "Translator".
 3. Look at `reportOnly` in `preview.json`. These are official changes the upgrade never applies, such as removed fields or changed input types. Decide by hand whether they matter.
@@ -142,7 +142,7 @@ Keep this work folder. Step 4 needs it.
 1. Log in to CEDAR as **CEDAR Admin**, open the menu of the `Dataverse` folder and choose **ARP Upgrade to Dataverse versions**.
 2. Enter:
    - **Current Dataverse version of the folder:** `6.9.0`
-   - **Target Dataverse versions, oldest first:** `6.10`, `6.11`, `6.12.1`
+   - **Target Dataverse versions, oldest first:** `6.10.1`, `6.11`, `6.12.1`
 3. Click **Preview**. It should show the same changes as `preview.json` from step 1, starting with 6.9.0: *language: only the ISO 639-2 values are kept, 7516 removed, 422 left*.
 4. Click **Run** and wait until all four versions are finished.
 
@@ -157,7 +157,7 @@ No **ARP Publish All** is needed before this. How the run starts depends on the 
 Afterwards:
 
 - `Public/Dataverse` holds the 6.12.1 templates, published.
-- `Versions/Public/Dataverse/6.9.0`, `6.10.0` and `6.11.0` (in CEDAR Admin's home) hold the archived versions.
+- `Versions/Public/Dataverse/6.9.0`, `6.10.1` and `6.11.0` (in CEDAR Admin's home) hold the archived versions.
 
 If the run stops part-way, the dialog says which versions are complete and which version to enter as the current version. Fix the problem, then open the dialog again with that version.
 
@@ -272,7 +272,7 @@ export ARP_CHECK_URL=http://localhost:8080/api/arp/checkCedarTemplate
    ```
 
 2. **Review** `tests/node/work/local-trial/report.txt`.
-3. **In the local CEDAR UI**, as CEDAR Admin: run **ARP Upgrade to Dataverse versions** on `Public/Dataverse` with current version `6.9.0` and targets `6.10`, `6.11`, `6.12.1`.
+3. **In the local CEDAR UI**, as CEDAR Admin: run **ARP Upgrade to Dataverse versions** on `Public/Dataverse` with current version `6.9.0` and targets `6.10.1`, `6.11`, `6.12.1`.
 4. **Post-check:**
 
    ```sh
@@ -300,7 +300,7 @@ The dry-run also accepts:
 | Option / variable | Default | Meaning |
 |---|---|---|
 | `--from` / `ARP_UPGRADE_FROM` | `6.9.0` | The version the folder is, or will be published as |
-| `--targets` / `ARP_UPGRADE_TARGETS` | `6.10,6.11,6.12.1` | The versions to upgrade to |
+| `--targets` / `ARP_UPGRADE_TARGETS` | `6.10.1,6.11,6.12.1` | The versions to upgrade to |
 | `--work-dir` | `tests/node/work/<timestamp>` | Where to write the results |
 | `--official-dir` | – | Read `<dir>/<tag>/*.tsv` instead of downloading from GitHub |
 
@@ -309,7 +309,7 @@ The post-check also takes `--against <work folder>`, which is required.
 Pass options after `--`, for example:
 
 ```sh
-npm run arp-upgrade:dry-run -- --targets 6.10,6.11
+npm run arp-upgrade:dry-run -- --targets 6.10.1,6.11
 ```
 
 Environment variables:
@@ -332,7 +332,7 @@ Environment variables:
 | `FAIL every resource is a draft, or published as 6.9.0; found ...` | The folder mixes drafts and published resources, or is published at another version. Make it all drafts, or all published as 6.9.0. |
 | `FAIL /Versions/Public/Dataverse/6.9.0 does not exist yet` | An earlier upgrade already archived here. The new archive would mix with it, so clean up `Versions` first. |
 | `FAIL template ... has a schema:identifier` | That template has no block name, so the upgrade cannot match it to an official block. |
-| `FAIL ... citation language has the 422 allowed values, found 7938` | The language list was not shortened, e.g. the folder was published with ARP Publish All before the upgrade. The upgrade still shortens 6.10.0 and later. |
+| `FAIL ... citation language has the 422 allowed values, found 7938` | The language list was not shortened, e.g. the folder was published with ARP Publish All before the upgrade. The upgrade still shortens 6.10.1 and later. |
 | `FAIL the upgrade stopped: ...validation...` | The ARP template check rejected an upgraded template. The `Template check:` line shows why. |
 | `The converter is not reachable` / `GitHub returned 403` | Network problem, or the GitHub rate limit (60 requests per hour without a login). Wait, or use `--official-dir`. |
 | Certificate errors | Run with `NODE_TLS_REJECT_UNAUTHORIZED=0`. |

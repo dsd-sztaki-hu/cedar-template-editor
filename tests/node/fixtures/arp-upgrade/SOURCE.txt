@@ -1,7 +1,9 @@
 Checked-in copies of the metadata-block TSVs used by tests/node/arp-dataverse-upgrade.test.js.
 
-official/v6.9, v6.10, v6.11 and v6.12.1
+official/v6.9, v6.10.1, v6.11 and v6.12.1
   IQSS/dataverse, scripts/api/data/metadatablocks, at those tags.
+  Kept byte for byte: in v6.10.1, biomedical, customGSD, custom_hbgdki and review
+  have Windows (CRLF) line endings. Their content is the same as at v6.10.
 
 arp/6.9
   The live ARP blocks as CEDAR holds them, exported on 2026-11-18 from
@@ -17,5 +19,5 @@ arp/6.9
 
 results/
   Written by tests/node/arp-dataverse-upgrade.test.js on each run.
-  6.9.0, 6.10.0 and 6.11.0 are the archived versions. 6.12.1 is the published folder.
+  6.9.0, 6.10.1 and 6.11.0 are the archived versions. 6.12.1 is the published folder.
   Each version has one folder per template, with the template JSON and elements/ and fields/.
