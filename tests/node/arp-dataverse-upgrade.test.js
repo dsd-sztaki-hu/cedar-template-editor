@@ -33,7 +33,8 @@
 //   Value lists keep every ARP label and gain labels the official block added.
 //   The official blocks are compared without the values ARP does not offer.
 // - In every version, 6.9.0 included, the citation language field has exactly
-//   the ISO 639-2 languages of that version's official block (422 values), and
+//   the ISO 639-2 languages of that version's official block plus the 132
+//   languages of fixtures/arp-upgrade/shortlist.tsv (554 values), and
 //   the archived 6.9.0 is the drafts with only that change.
 // - A run that stopped after archiving 6.9.0 continues on a second run: the
 //   drafts are not published as 6.9.0 again.
@@ -53,10 +54,10 @@
 //
 // How to read the output. One line per block, then a summary:
 //
-//   Run: 6.9.0 (citation language 7516 removed, 422 kept), 6.10.1, 6.11.0, 6.12.1
+//   Run: 6.9.0 (citation language 7389 removed, 5 added, 554 kept), 6.10.1, 6.11.0, 6.12.1
 //   citation: 84 ARP fields, 0 new official fields
 //   geospatial: 11 ARP fields, 27 new official fields
-//   Restricted values: citation language 6.9.0: 422, ... 6.12.1: 422
+//   Restricted values: citation language 6.9.0: 554, ... 6.12.1: 554
 //   All checks passed
 //
 // "ARP fields" is the number of fields on the ARP 6.9 template. "new official
@@ -87,6 +88,7 @@ const {CONST, SERVICE_DIR, copy, stop, blockNameOf, readTsvDir, loadOfficial, se
 const {createChecks} = require('./arp-upgrade-checks');
 
 const FIXTURES = path.join(__dirname, 'fixtures', 'arp-upgrade');
+const fs = require('fs');
 const CONVERT_URL = process.env.ARP_CONVERT_URL || 'http://localhost:8080/api/arp/convertTsvToCedarTemplate';
 
 const OFFICIAL_TAGS = ['v6.9', 'v6.10.1', 'v6.11', 'v6.12.1'];
@@ -138,6 +140,17 @@ async function main() {
     };
     const service = serviceFor(store);
 
+    // The ISO 639-3 languages ARP offers besides ISO 639-2. The service has its own copy of the list:
+    // every version, also one without these values in the official block, must have all of them.
+    const shortlist = {block: 'citation', field: 'language', names: readShortlist(path.join(FIXTURES, 'shortlist.tsv'))};
+    check(shortlist.names.length === 132, 'shortlist.tsv has 132 languages, found ' + shortlist.names.length);
+    OFFICIAL_TAGS.forEach(function (tag) {
+        const values = service.restrictedValues('citation', official[tag].citation.tsv).language;
+        const absent = shortlist.names.filter(function (name) { return !values.includes(name); });
+        check(absent.length === 0, 'the upgrade offers every shortlist language at ' + tag + ', missing ' +
+            absent.length + (absent.length ? ': ' + absent.slice(0, 5).join(' | ') : ''));
+    });
+
     const arpBlocks = {};
     readTsvDir(path.join(FIXTURES, 'arp', '6.9')).forEach(function (entry) {
         arpBlocks[blockNameOf(entry.tsv)] = entry.tsv;
@@ -180,7 +193,7 @@ async function main() {
             block.applied.forEach(function (change) {
                 if (change.kind === 'restrictedLiterals') {
                     restricted.push(block.block + ' ' + change.name + ' ' + change.removed + ' removed, ' +
-                        change.kept + ' kept');
+                        change.added + ' added, ' + change.kept + ' kept');
                 }
             });
         });
@@ -196,7 +209,8 @@ async function main() {
         restrictedValues: function (block, version) {
             const tsv = official[TAG_OF_VERSION[version]][block];
             return tsv ? service.restrictedValues(block, tsv.tsv) : {};
-        }
+        },
+        shortlist: shortlist
     });
     const results = path.join(FIXTURES, 'results');
     saveResults(store, 'home', root, results, '6.12.1');
@@ -233,6 +247,13 @@ async function checkStoppedRun(serviceFor, merge, check, arpTemplates) {
         const json = cedar.resources[id].json;
         return json['bibo:status'] === 'bibo:published' && json['pav:version'] === '6.10.1';
     }), 'stopped run: the folder is published as 6.10.1');
+}
+
+// The language names of shortlist.tsv (language_code, language_name, parent_macrolanguage_code, ...)
+function readShortlist(file) {
+    return fs.readFileSync(file, 'utf8').split(/\r?\n/).slice(1).filter(Boolean).map(function (line) {
+        return line.split('\t')[1];
+    });
 }
 
 main().catch(function (error) {

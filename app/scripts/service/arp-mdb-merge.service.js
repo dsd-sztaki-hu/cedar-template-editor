@@ -33,6 +33,7 @@ define([
             diffOfficial: diffOfficial,
             applyDiff: applyDiff,
             restrictLiterals: restrictLiterals,
+            addMissingLiterals: addMissingLiterals,
             isEmptyDiff: isEmptyDiff,
             blockUriOf: blockUriOf,
             resolveTermUris: resolveTermUris,
@@ -422,6 +423,34 @@ define([
                     return false;
                 });
                 result.kept += node._valueConstraints.literals.length;
+            });
+            return result;
+        }
+
+        // Adds the labels the field with the given name does not have yet. A new value goes behind the
+        // nearest value before it in labels, or to the front. A field without values is left alone:
+        // ARP uses something else there, e.g. an ontology. Returns the labels that were added.
+        function addMissingLiterals(resource, fieldName, labels) {
+            const result = {added: []};
+            const rootName = resource['@type'] === TEMPLATE ? null : resource['schema:name'];
+            walk(resource, rootName, null, function (node, name) {
+                const literals = getPath(node, '_valueConstraints.literals');
+                if (name !== fieldName || !Array.isArray(literals) || literals.length === 0) {
+                    return;
+                }
+                const byLabel = {};
+                literals.forEach(function (literal) {
+                    byLabel[literal.label] = literal;
+                });
+                let predecessor = null;
+                labels.forEach(function (label) {
+                    if (!byLabel[label]) {
+                        byLabel[label] = {label: label};
+                        insertAfter(literals, byLabel[label], predecessor);
+                        result.added.push(label);
+                    }
+                    predecessor = byLabel[label];
+                });
             });
             return result;
         }

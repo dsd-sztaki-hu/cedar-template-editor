@@ -408,15 +408,17 @@ function createChecks(store, merge) {
             const counts = options.archived.filter(function (version) {
                 return names.includes(version);
             }).reduce(function (found, version) {
-                return found.concat(checkRestricted(version, archived[version], options.restrictedValues));
-            }, []).concat(checkRestricted(options.version, root, options.restrictedValues));
+                return found.concat(checkRestricted(version, archived[version], options.restrictedValues,
+                    options.shortlist));
+            }, []).concat(checkRestricted(options.version, root, options.restrictedValues, options.shortlist));
             console.log('Restricted values: ' + counts.join(', '));
         }
     }
 
     // Every version offers exactly the vocabulary values ARP keeps of the official block of that version,
-    // e.g. the ISO 639-2 languages in citation. restrictedValues(block, version) gives {field: [labels]}.
-    function checkRestricted(version, folderId, restrictedValues) {
+    // e.g. the ISO 639-2 languages and the shortlist in citation. restrictedValues(block, version) gives
+    // {field: [labels]}. shortlist, if given, is {block, field, names}: names the field must have in every version.
+    function checkRestricted(version, folderId, restrictedValues, shortlist) {
         const counts = [];
         store.tree(folderId).map(function (id) {
             return store.resources[id].json;
@@ -435,6 +437,12 @@ function createChecks(store, merge) {
                     version + ' ' + block + ' ' + field + ' has the ' + allowed.length + ' allowed values, found ' +
                     labels.length + (extra.length ? ', not allowed: ' + extra.slice(0, 5).join(' | ') : '') +
                     (missing.length ? ', missing: ' + missing.slice(0, 5).join(' | ') : ''));
+                if (shortlist && shortlist.block === block && shortlist.field === field) {
+                    const absent = shortlist.names.filter(function (name) { return !labels.includes(name); });
+                    check(absent.length === 0, version + ' ' + block + ' ' + field + ' has the ' +
+                        shortlist.names.length + ' shortlist languages, missing ' + absent.length +
+                        (absent.length ? ': ' + absent.slice(0, 5).join(' | ') : ''));
+                }
                 counts.push(block + ' ' + field + ' ' + version + ': ' + labels.length);
             });
         });
@@ -454,11 +462,12 @@ function createChecks(store, merge) {
     }
 
     // The template as the upgrade publishes its starting version from drafts: without the values ARP does not
-    // offer. values is {field: [labels]}, as restrictedValues of the upgrade service gives it.
+    // offer, and with the ones ARP adds. values is {field: [labels]}, as restrictedValues of the upgrade service gives it.
     function restrictedCopy(template, values) {
         const result = copy(template);
         Object.keys(values).forEach(function (field) {
             merge.restrictLiterals(result, field, values[field]);
+            merge.addMissingLiterals(result, field, values[field]);
         });
         return result;
     }
@@ -496,7 +505,8 @@ function createChecks(store, merge) {
             version: options.version,
             archived: options.archived,
             templates: options.blockNames.length,
-            restrictedValues: options.restrictedValues
+            restrictedValues: options.restrictedValues,
+            shortlist: options.shortlist
         });
     }
 

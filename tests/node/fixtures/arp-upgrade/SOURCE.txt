@@ -17,6 +17,11 @@ arp/6.9
       curl -sf -o "$2.tsv" "https://repo.researchdata.hu/api/arp/convertMdbToTsv/$1"
     done
 
+shortlist.tsv
+  The ISO 639-3 languages ARP offers in the citation language field besides
+  ISO 639-2. ISO_639_3_SHORTLIST in arp-dataverse-upgrade.service.js is a copy
+  of it, and the test checks that every one of them is in every version.
+
 results/
   Written by tests/node/arp-dataverse-upgrade.test.js on each run.
   6.9.0, 6.10.1 and 6.11.0 are the archived versions. 6.12.1 is the published folder.

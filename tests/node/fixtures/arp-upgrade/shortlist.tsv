@@ -1,0 +1,133 @@
+language_code	language_name	parent_macrolanguage_code	parent_macrolanguage_name
+aao	Algerian Saharan Arabic	ara	Arabic
+abh	Tajiki Arabic	ara	Arabic
+abv	Baharna Arabic	ara	Arabic
+acm	Mesopotamian Arabic	ara	Arabic
+acq	Ta'izzi-Adeni Arabic	ara	Arabic
+acw	Hijazi Arabic	ara	Arabic
+acx	Omani Arabic	ara	Arabic
+acy	Cypriot Arabic	ara	Arabic
+adf	Dhofari Arabic	ara	Arabic
+aeb	Tunisian Arabic	ara	Arabic
+aec	Saidi Arabic	ara	Arabic
+afb	Gulf Arabic	ara	Arabic
+apc	Levantine Arabic	ara	Arabic
+apd	Sudanese Arabic	ara	Arabic
+arb	Standard Arabic	ara	Arabic
+arq	Algerian Arabic	ara	Arabic
+ars	Najdi Arabic	ara	Arabic
+ary	Moroccan Arabic	ara	Arabic
+arz	Egyptian Arabic	ara	Arabic
+auz	Uzbeki Arabic	ara	Arabic
+avl	Eastern Egyptian Bedawi Arabic	ara	Arabic
+ayh	Hadrami Arabic	ara	Arabic
+ayl	Libyan Arabic	ara	Arabic
+ayn	Sanaani Arabic	ara	Arabic
+ayp	North Mesopotamian Arabic	ara	Arabic
+pga	Sudanese Creole Arabic	ara	Arabic
+shu	Chadian Arabic	ara	Arabic
+ssh	Shihhi Arabic	ara	Arabic
+azb	South Azerbaijani	aze	Azerbaijani
+azj	North Azerbaijani	aze	Azerbaijani
+bxm	Mongolia Buriat	bua	Buriat
+bxr	Russia Buriat	bua	Buriat
+bxu	China Buriat	bua	Buriat
+mhr	Eastern Mari	chm	Mari (Russia)
+mrj	Western Mari	chm	Mari (Russia)
+ekk	Standard Estonian	est	Estonian
+vro	Võro	est	Estonian
+pes	Iranian Persian	fas	Persian
+prs	Dari	fas	Persian
+aju	Judeo-Moroccan Arabic	jrb	Judeo-Arabic
+jye	Judeo-Yemeni Arabic	jrb	Judeo-Arabic
+yhd	Judeo-Iraqi Arabic	jrb	Judeo-Arabic
+yud	Judeo-Tripolitanian Arabic	jrb	Judeo-Arabic
+ckb	Central Kurdish	kur	Kurdish
+kmr	Northern Kurdish	kur	Kurdish
+sdh	Southern Kurdish	kur	Kurdish
+ltg	Latgalian	lav	Latvian
+lvs	Standard Latvian	lav	Latvian
+khk	Halh Mongolian	mon	Mongolian
+mvf	Peripheral Mongolian	mon	Mongolian
+bjn	Banjar	msa	Malay (macrolanguage)
+btj	Bacanese Malay	msa	Malay (macrolanguage)
+bve	Berau Malay	msa	Malay (macrolanguage)
+bvu	Bukit Malay	msa	Malay (macrolanguage)
+coa	Cocos Islands Malay	msa	Malay (macrolanguage)
+dup	Duano	msa	Malay (macrolanguage)
+hji	Haji	msa	Malay (macrolanguage)
+jak	Jakun	msa	Malay (macrolanguage)
+jax	Jambi Malay	msa	Malay (macrolanguage)
+kvb	Kubu	msa	Malay (macrolanguage)
+kvr	Kerinci	msa	Malay (macrolanguage)
+kxd	Brunei	msa	Malay (macrolanguage)
+lce	Loncong	msa	Malay (macrolanguage)
+lcf	Lubu	msa	Malay (macrolanguage)
+liw	Col	msa	Malay (macrolanguage)
+max	North Moluccan Malay	msa	Malay (macrolanguage)
+meo	Kedah Malay	msa	Malay (macrolanguage)
+mfa	Pattani Malay	msa	Malay (macrolanguage)
+mfb	Bangka	msa	Malay (macrolanguage)
+mqg	Kota Bangun Kutai Malay	msa	Malay (macrolanguage)
+msi	Sabah Malay	msa	Malay (macrolanguage)
+mui	Musi	msa	Malay (macrolanguage)
+orn	Orang Kanaq	msa	Malay (macrolanguage)
+ors	Orang Seletar	msa	Malay (macrolanguage)
+pel	Pekal	msa	Malay (macrolanguage)
+pse	Central Malay	msa	Malay (macrolanguage)
+tmw	Temuan	msa	Malay (macrolanguage)
+urk	Urak Lawoi'	msa	Malay (macrolanguage)
+vkk	Kaur	msa	Malay (macrolanguage)
+vkt	Tenggarong Kutai Malay	msa	Malay (macrolanguage)
+xmm	Manado Malay	msa	Malay (macrolanguage)
+zlm	Malay (individual language)	msa	Malay (macrolanguage)
+zmi	Negeri Sembilan Malay	msa	Malay (macrolanguage)
+zsm	Standard Malay	msa	Malay (macrolanguage)
+dty	Dotyali	nep	Nepali (macrolanguage)
+npi	Nepali (individual language)	nep	Nepali (macrolanguage)
+rmc	Carpathian Romani	rom	Romany
+rmf	Kalo Finnish Romani	rom	Romany
+rml	Baltic Romani	rom	Romany
+rmn	Balkan Romani	rom	Romany
+rmo	Sinte Romani	rom	Romany
+rmw	Welsh Romani	rom	Romany
+rmy	Vlax Romani	rom	Romany
+cls	Classical Sanskrit	san	Sanskrit
+vsn	Vedic Sanskrit	san	Sanskrit
+aae	Arbëreshë Albanian	sqi	Albanian
+aat	Arvanitika Albanian	sqi	Albanian
+aln	Gheg Albanian	sqi	Albanian
+als	Tosk Albanian	sqi	Albanian
+sdc	Sassarese Sardinian	srd	Sardinian
+sdn	Gallurese Sardinian	srd	Sardinian
+src	Logudorese Sardinian	srd	Sardinian
+sro	Campidanese Sardinian	srd	Sardinian
+swc	Congo Swahili	swa	Swahili (macrolanguage)
+swh	Swahili (individual language)	swa	Swahili (macrolanguage)
+aii	Assyrian Neo-Aramaic	syr	Syriac
+cld	Chaldean Neo-Aramaic	syr	Syriac
+uzn	Northern Uzbek	uzb	Uzbek
+uzs	Southern Uzbek	uzb	Uzbek
+ydd	Eastern Yiddish	yid	Yiddish
+yih	Western Yiddish	yid	Yiddish
+cdo	Min Dong Chinese	zho	Chinese
+cjy	Jinyu Chinese	zho	Chinese
+cmn	Mandarin Chinese	zho	Chinese
+cnp	Northern Ping Chinese	zho	Chinese
+cpx	Pu-Xian Chinese	zho	Chinese
+csp	Southern Ping Chinese	zho	Chinese
+czh	Huizhou Chinese	zho	Chinese
+czo	Min Zhong Chinese	zho	Chinese
+gan	Gan Chinese	zho	Chinese
+hak	Hakka Chinese	zho	Chinese
+hnm	Hainanese	zho	Chinese
+hsn	Xiang Chinese	zho	Chinese
+luh	Leizhou Chinese	zho	Chinese
+lzh	Literary Chinese	zho	Chinese
+mnp	Min Bei Chinese	zho	Chinese
+nan	Min Nan Chinese	zho	Chinese
+sjc	Shaojiang Chinese	zho	Chinese
+wuu	Wu Chinese	zho	Chinese
+yue	Yue Chinese	zho	Chinese
+diq	Dimli (individual language)	zza	Zaza
+kiu	Kirmanjki (individual language)	zza	Zaza

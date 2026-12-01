@@ -15,7 +15,7 @@ Both scripts only read from CEDAR. They never create, change, publish or delete 
 |---|---|---|---|
 | 1. Dry-run | terminal | Simulates the whole upgrade and writes the expected result to a work folder | No |
 | 2. Review | work folder | You check the report and the generated templates | No |
-| 3. Upgrade to Dataverse versions | CEDAR UI | Publishes the current drafts as 6.9.0 (with only the ISO 639-2 languages in citation), then creates 6.10.1, 6.11.0 and 6.12.1, archiving each older version | **Yes** |
+| 3. Upgrade to Dataverse versions | CEDAR UI | Publishes the current drafts as 6.9.0 (with only the ISO 639-2 and shortlist languages in citation), then creates 6.10.1, 6.11.0 and 6.12.1, archiving each older version | **Yes** |
 | 4. Post-check | terminal | Confirms live CEDAR matches the dry-run | No |
 
 Do not continue to the next step if a step reports a failure.
@@ -58,7 +58,7 @@ This takes a few minutes. It works through these steps:
    - Every template has a `schema:identifier`, which is its Dataverse block name, for example `citation`.
    - `Versions/Public/Dataverse` does not yet contain 6.9.0, 6.10.1 or 6.11.0.
 3. **Downloads the official metadata blocks** of Dataverse v6.9, v6.10.1, v6.11 and v6.12.1 from GitHub.
-4. **Runs the UI's upgrade code, unchanged**, on the in-memory copy. The folder holds drafts, which is the case today, so it first removes every citation language that is not ISO 639-2 (see [The citation languages](#the-citation-languages)) and publishes everything as 6.9.0. Then, for each of 6.10.1, 6.11.0 and 6.12.1:
+4. **Runs the UI's upgrade code, unchanged**, on the in-memory copy. The folder holds drafts, which is the case today, so it first removes every citation language that is not ISO 639-2 or on the shortlist (see [The citation languages](#the-citation-languages)) and publishes everything as 6.9.0. Then, for each of 6.10.1, 6.11.0 and 6.12.1:
    - archives the current version to `Versions/Public/Dataverse/<version>` and makes draft copies,
    - merges the official changes into the drafts,
    - checks the changed templates with the live ARP template check,
@@ -69,7 +69,7 @@ This takes a few minutes. It works through these steps:
    - every value ARP changed itself keeps the ARP value,
    - every value ARP did not touch gets the new official value,
    - value lists keep all ARP values and gain the new official ones,
-   - the citation `language` field has exactly the ISO 639-2 languages of the official block, in every version (6.9.0 too),
+   - the citation `language` field has exactly the ISO 639-2 languages of the official block and the 132 shortlist languages, in every version (6.9.0 too),
    - field order and term URIs are correct,
    - each new field is embedded in its template or element, like ARP's other fields; the upgrade makes no `fields` folder and no standalone field resources,
    - each new element has one standalone resource in the template's `elements/` folder.
@@ -88,14 +88,14 @@ Preview 6.9.0: citation 1 changes, 0 ARP values kept
   citation: 84 ARP fields, 0 new official fields
   geospatial: 11 ARP fields, 27 new official fields
   ...
-Restricted values: citation language 6.9.0: 422, citation language 6.10.1: 422, citation language 6.11.0: 422, citation language 6.12.1: 422
+Restricted values: citation language 6.9.0: 554, citation language 6.10.1: 554, citation language 6.11.0: 554, citation language 6.12.1: 554
 CEDAR requests: {"GET":216}
 All checks passed
 Work folder: tests/node/work/2026-11-19T10-15-00
 ```
 
-- **`Preview 6.9.0`** is the language change on the drafts before they are published (`preview.json` has the numbers: 7,516 removed, 422 kept).
-- **`Restricted values`** gives the number of citation languages in each version: 422 everywhere.
+- **`Preview 6.9.0`** is the language change on the drafts before they are published (`preview.json` has the numbers: 7,389 removed, 5 added, 554 kept).
+- **`Restricted values`** gives the number of citation languages in each version: 554 everywhere.
 - **The block lines** give, per template, the number of fields it had before and the number of fields the official blocks add. With the current blocks only geospatial gains fields (27).
 - **`CEDAR requests`** shows that only GET requests were sent.
 - **Every failed check is printed as a `FAIL` line**, naming the block, the field and the rule that broke. For example:
@@ -128,7 +128,7 @@ Keep this work folder. Step 4 needs it.
 
 1. Open `report.txt`. It should end with `All checks passed`.
 2. Read the `Preview` lines, or `preview.json` for details. Today they say:
-   - **6.9.0:** citation keeps only the ISO 639-2 languages (7,516 removed, 422 kept) before the drafts are published.
+   - **6.9.0:** citation keeps only the ISO 639-2 and shortlist languages (7,389 removed, 5 added, 554 kept) before the drafts are published.
    - **6.10.1:** no changes. There is no template for the new `review` block, and none is created. (The v6.10.1 blocks have the same content as v6.10. Only `biomedical`, `customGSD`, `custom_hbgdki` and `review` differ, by their Windows line endings.)
    - **6.11.0:** geospatial gains the new official fields. There is no template for the rubric block.
    - **6.12.1:** citation's `contributorType` gains the value "Translator".
@@ -143,14 +143,14 @@ Keep this work folder. Step 4 needs it.
 2. Enter:
    - **Current Dataverse version of the folder:** `6.9.0`
    - **Target Dataverse versions, oldest first:** `6.10.1`, `6.11`, `6.12.1`
-3. Click **Preview**. It should show the same changes as `preview.json` from step 1, starting with 6.9.0: *language: only the ISO 639-2 values are kept, 7516 removed, 422 left*.
+3. Click **Preview**. It should show the same changes as `preview.json` from step 1, starting with 6.9.0: *language: only the ISO 639-2 values and the ARP shortlist are kept, 7389 removed, 5 added, 554 left*.
 4. Click **Run** and wait until all four versions are finished.
 
 No **ARP Publish All** is needed before this. How the run starts depends on the folder:
 
 | The folder holds | The run |
 |---|---|
-| Drafts, and `Versions/Public/Dataverse/<current version>` does not exist (live today) | Keeps only the ISO 639-2 citation languages, publishes the drafts as the current version, then archives it and makes each target version |
+| Drafts, and `Versions/Public/Dataverse/<current version>` does not exist (live today) | Keeps only the ISO 639-2 and shortlist citation languages, publishes the drafts as the current version, then archives it and makes each target version |
 | Only resources published as the current version | Archives it and makes each target version |
 | Drafts, and `Versions/Public/Dataverse/<current version>` exists | An earlier run stopped after archiving: it continues, without publishing or archiving the current version again |
 
@@ -165,9 +165,11 @@ If the run stops part-way, the dialog says which versions are complete and which
 
 Since Dataverse 6.x the official citation block lists about 7,900 languages (all of ISO 639-3) for `language`. ARP only offers the ISO 639-2 languages: the 421 official values whose identifier is an ISO 639-2 code, plus "Not applicable", which makes 422 values. The other 66 ISO 639-2 codes are language groups (for example "Bantu languages") and have no value in Dataverse.
 
-- **The first version (6.9.0)**: before publishing the drafts, the upgrade removes the other languages from them, including old ARP labels that are no longer in the official list.
-- **The later versions**: the upgrade ignores the official values outside ISO 639-2 when it compares two Dataverse versions, so it never adds them. It also removes them from every version it makes, in case they are still there.
-- **The list of codes** is `ISO_639_2` in `arp-dataverse-upgrade.service.js`, from the [Library of Congress](https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt). `RESTRICTED_VOCABULARIES` there says which field of which block is restricted.
+ARP also offers the 132 languages of `fixtures/arp-upgrade/shortlist.tsv`: ISO 639-3 individual languages of some macrolanguages, for example Standard Arabic, Mandarin Chinese and Standard Malay. 127 of them are official values. The other 5 are not: Võro (`vro`) and Logudorese Sardinian (`src`) are only alternate codes of other official values, and Hainanese (`hnm`), Leizhou Chinese (`luh`) and Shaojiang Chinese (`sjc`) are not in the block at all. ARP adds these 5 itself, with the names from the shortlist, sorted in with the other values. That makes 422 + 132 = 554 values. If Dataverse later adds one of the 5, its official value is used instead.
+
+- **The first version (6.9.0)**: before publishing the drafts, the upgrade removes the other languages from them, including old ARP labels that are no longer in the official list, and adds the shortlist languages they lack.
+- **The later versions**: the upgrade ignores the official values outside ISO 639-2 and the shortlist when it compares two Dataverse versions, so it never adds them. It also removes them from every version it makes, in case they are still there, and adds any shortlist language that is missing.
+- **The list of codes** is `ISO_639_2` in `arp-dataverse-upgrade.service.js`, from the [Library of Congress](https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt), plus `ISO_639_3_SHORTLIST`, a copy of `shortlist.tsv`. Keep it the same as the file: the test checks that every shortlist language is offered. `RESTRICTED_VOCABULARIES` there says which field of which block is restricted.
 
 Values that datasets in ARP Dataverse already use stay valid there, because loading a metadata block into Dataverse does not delete values.
 
@@ -332,7 +334,7 @@ Environment variables:
 | `FAIL every resource is a draft, or published as 6.9.0; found ...` | The folder mixes drafts and published resources, or is published at another version. Make it all drafts, or all published as 6.9.0. |
 | `FAIL /Versions/Public/Dataverse/6.9.0 does not exist yet` | An earlier upgrade already archived here. The new archive would mix with it, so clean up `Versions` first. |
 | `FAIL template ... has a schema:identifier` | That template has no block name, so the upgrade cannot match it to an official block. |
-| `FAIL ... citation language has the 422 allowed values, found 7938` | The language list was not shortened, e.g. the folder was published with ARP Publish All before the upgrade. The upgrade still shortens 6.10.1 and later. |
+| `FAIL ... citation language has the 554 allowed values, found 7938` | The language list was not shortened, e.g. the folder was published with ARP Publish All before the upgrade. The upgrade still shortens 6.10.1 and later. |
 | `FAIL the upgrade stopped: ...validation...` | The ARP template check rejected an upgraded template. The `Template check:` line shows why. |
 | `The converter is not reachable` / `GitHub returned 403` | Network problem, or the GitHub rate limit (60 requests per hour without a login). Wait, or use `--official-dir`. |
 | Certificate errors | Run with `NODE_TLS_REJECT_UNAUTHORIZED=0`. |

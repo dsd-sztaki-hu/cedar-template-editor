@@ -5042,6 +5042,12 @@
             "label": "Aleut"
           },
           {
+            "label": "Algerian Arabic"
+          },
+          {
+            "label": "Algerian Saharan Arabic"
+          },
+          {
             "label": "Amharic"
           },
           {
@@ -5063,10 +5069,19 @@
             "label": "Arawak"
           },
           {
+            "label": "Arbëreshë Albanian"
+          },
+          {
             "label": "Armenian"
           },
           {
+            "label": "Arvanitika Albanian"
+          },
+          {
             "label": "Assamese"
+          },
+          {
+            "label": "Assyrian Neo-Aramaic"
           },
           {
             "label": "Asturian"
@@ -5087,13 +5102,31 @@
             "label": "Azerbaijani"
           },
           {
+            "label": "Bacanese Malay"
+          },
+          {
+            "label": "Baharna Arabic"
+          },
+          {
             "label": "Balinese"
+          },
+          {
+            "label": "Balkan Romani"
+          },
+          {
+            "label": "Baltic Romani"
           },
           {
             "label": "Baluchi"
           },
           {
             "label": "Bambara"
+          },
+          {
+            "label": "Bangka"
+          },
+          {
+            "label": "Banjar"
           },
           {
             "label": "Basa (Cameroon)"
@@ -5115,6 +5148,9 @@
           },
           {
             "label": "Bengali, Bangla"
+          },
+          {
+            "label": "Berau Malay"
           },
           {
             "label": "Bhojpuri"
@@ -5147,7 +5183,13 @@
             "label": "Breton"
           },
           {
+            "label": "Brunei"
+          },
+          {
             "label": "Buginese"
+          },
+          {
+            "label": "Bukit Malay"
           },
           {
             "label": "Bulgarian"
@@ -5162,13 +5204,31 @@
             "label": "Caddo"
           },
           {
+            "label": "Campidanese Sardinian"
+          },
+          {
+            "label": "Carpathian Romani"
+          },
+          {
             "label": "Catalan, Valencian"
           },
           {
             "label": "Cebuano"
           },
           {
+            "label": "Central Kurdish"
+          },
+          {
+            "label": "Central Malay"
+          },
+          {
+            "label": "Chadian Arabic"
+          },
+          {
             "label": "Chagatai"
+          },
+          {
+            "label": "Chaldean Neo-Aramaic"
           },
           {
             "label": "Chamorro"
@@ -5187,6 +5247,9 @@
           },
           {
             "label": "Chichewa, Chewa, Nyanja"
+          },
+          {
+            "label": "China Buriat"
           },
           {
             "label": "Chinese"
@@ -5210,7 +5273,19 @@
             "label": "Classical Newari"
           },
           {
+            "label": "Classical Sanskrit"
+          },
+          {
             "label": "Classical Syriac"
+          },
+          {
+            "label": "Cocos Islands Malay"
+          },
+          {
+            "label": "Col"
+          },
+          {
+            "label": "Congo Swahili"
           },
           {
             "label": "Cornish"
@@ -5231,6 +5306,9 @@
             "label": "Croatian"
           },
           {
+            "label": "Cypriot Arabic"
+          },
+          {
             "label": "Czech"
           },
           {
@@ -5243,7 +5321,16 @@
             "label": "Dargwa"
           },
           {
+            "label": "Dari"
+          },
+          {
             "label": "Delaware"
+          },
+          {
+            "label": "Dhofari Arabic"
+          },
+          {
+            "label": "Dimli (individual language)"
           },
           {
             "label": "Dinka"
@@ -5252,7 +5339,13 @@
             "label": "Dogri (macrolanguage)"
           },
           {
+            "label": "Dotyali"
+          },
+          {
             "label": "Duala"
+          },
+          {
+            "label": "Duano"
           },
           {
             "label": "Dutch"
@@ -5264,13 +5357,25 @@
             "label": "Dzongkha"
           },
           {
+            "label": "Eastern Egyptian Bedawi Arabic"
+          },
+          {
             "label": "Eastern Frisian"
+          },
+          {
+            "label": "Eastern Mari"
+          },
+          {
+            "label": "Eastern Yiddish"
           },
           {
             "label": "Efik"
           },
           {
             "label": "Egyptian (Ancient)"
+          },
+          {
+            "label": "Egyptian Arabic"
           },
           {
             "label": "Ekajuk"
@@ -5339,6 +5444,12 @@
             "label": "Galician"
           },
           {
+            "label": "Gallurese Sardinian"
+          },
+          {
+            "label": "Gan Chinese"
+          },
+          {
             "label": "Ganda"
           },
           {
@@ -5355,6 +5466,9 @@
           },
           {
             "label": "German"
+          },
+          {
+            "label": "Gheg Albanian"
           },
           {
             "label": "Gilbertese"
@@ -5384,13 +5498,31 @@
             "label": "Gujarati"
           },
           {
+            "label": "Gulf Arabic"
+          },
+          {
             "label": "Gwich'in"
+          },
+          {
+            "label": "Hadrami Arabic"
           },
           {
             "label": "Haida"
           },
           {
+            "label": "Hainanese"
+          },
+          {
             "label": "Haitian Creole, Haitian"
+          },
+          {
+            "label": "Haji"
+          },
+          {
+            "label": "Hakka Chinese"
+          },
+          {
+            "label": "Halh Mongolian"
           },
           {
             "label": "Hausa"
@@ -5403,6 +5535,9 @@
           },
           {
             "label": "Herero"
+          },
+          {
+            "label": "Hijazi Arabic"
           },
           {
             "label": "Hiligaynon"
@@ -5418,6 +5553,9 @@
           },
           {
             "label": "Hmong"
+          },
+          {
+            "label": "Huizhou Chinese"
           },
           {
             "label": "Hungarian"
@@ -5462,10 +5600,19 @@
             "label": "Inupiaq"
           },
           {
+            "label": "Iranian Persian"
+          },
+          {
             "label": "Irish"
           },
           {
             "label": "Italian"
+          },
+          {
+            "label": "Jakun"
+          },
+          {
+            "label": "Jambi Malay"
           },
           {
             "label": "Japanese"
@@ -5474,10 +5621,25 @@
             "label": "Javanese"
           },
           {
+            "label": "Jinyu Chinese"
+          },
+          {
             "label": "Judeo-Arabic"
           },
           {
+            "label": "Judeo-Iraqi Arabic"
+          },
+          {
+            "label": "Judeo-Moroccan Arabic"
+          },
+          {
             "label": "Judeo-Persian"
+          },
+          {
+            "label": "Judeo-Tripolitanian Arabic"
+          },
+          {
+            "label": "Judeo-Yemeni Arabic"
           },
           {
             "label": "Kabardian"
@@ -5490,6 +5652,9 @@
           },
           {
             "label": "Kalmyk"
+          },
+          {
+            "label": "Kalo Finnish Romani"
           },
           {
             "label": "Kamba (Kenya)"
@@ -5516,10 +5681,19 @@
             "label": "Kashubian"
           },
           {
+            "label": "Kaur"
+          },
+          {
             "label": "Kawi"
           },
           {
             "label": "Kazakh"
+          },
+          {
+            "label": "Kedah Malay"
+          },
+          {
+            "label": "Kerinci"
           },
           {
             "label": "Khasi"
@@ -5543,6 +5717,9 @@
             "label": "Kirghiz"
           },
           {
+            "label": "Kirmanjki (individual language)"
+          },
+          {
             "label": "Kirundi"
           },
           {
@@ -5564,10 +5741,16 @@
             "label": "Kosraean"
           },
           {
+            "label": "Kota Bangun Kutai Malay"
+          },
+          {
             "label": "Kpelle"
           },
           {
             "label": "Kuanyama, Kwanyama"
+          },
+          {
+            "label": "Kubu"
           },
           {
             "label": "Kumyk"
@@ -5594,10 +5777,22 @@
             "label": "Lao"
           },
           {
+            "label": "Latgalian"
+          },
+          {
             "label": "Latin"
           },
           {
             "label": "Latvian"
+          },
+          {
+            "label": "Leizhou Chinese"
+          },
+          {
+            "label": "Levantine Arabic"
+          },
+          {
+            "label": "Libyan Arabic"
           },
           {
             "label": "Limburgan, Limburger, Limburgish"
@@ -5606,10 +5801,19 @@
             "label": "Lingala"
           },
           {
+            "label": "Literary Chinese"
+          },
+          {
             "label": "Lithuanian"
           },
           {
+            "label": "Logudorese Sardinian"
+          },
+          {
             "label": "Lojban"
+          },
+          {
+            "label": "Loncong"
           },
           {
             "label": "Low German"
@@ -5622,6 +5826,9 @@
           },
           {
             "label": "Luba-Lulua"
+          },
+          {
+            "label": "Lubu"
           },
           {
             "label": "Luiseno"
@@ -5666,6 +5873,9 @@
             "label": "Malay"
           },
           {
+            "label": "Malay (individual language)"
+          },
+          {
             "label": "Malayalam"
           },
           {
@@ -5675,10 +5885,16 @@
             "label": "Maltese"
           },
           {
+            "label": "Manado Malay"
+          },
+          {
             "label": "Manchu"
           },
           {
             "label": "Mandar"
+          },
+          {
+            "label": "Mandarin Chinese"
           },
           {
             "label": "Mandingo"
@@ -5714,6 +5930,9 @@
             "label": "Mende (Sierra Leone)"
           },
           {
+            "label": "Mesopotamian Arabic"
+          },
+          {
             "label": "Lozi"
           },
           {
@@ -5735,6 +5954,18 @@
             "label": "Middle Irish (900-1200)"
           },
           {
+            "label": "Min Bei Chinese"
+          },
+          {
+            "label": "Min Dong Chinese"
+          },
+          {
+            "label": "Min Nan Chinese"
+          },
+          {
+            "label": "Min Zhong Chinese"
+          },
+          {
             "label": "Minangkabau"
           },
           {
@@ -5750,10 +5981,16 @@
             "label": "Mongo"
           },
           {
+            "label": "Mongolia Buriat"
+          },
+          {
             "label": "Mongolian"
           },
           {
             "label": "Montenegrin"
+          },
+          {
+            "label": "Moroccan Arabic"
           },
           {
             "label": "Mossi"
@@ -5762,10 +5999,16 @@
             "label": "Multiple languages"
           },
           {
+            "label": "Musi"
+          },
+          {
             "label": "Māori"
           },
           {
             "label": "N'Ko"
+          },
+          {
+            "label": "Najdi Arabic"
           },
           {
             "label": "Nauru"
@@ -5780,7 +6023,13 @@
             "label": "Neapolitan"
           },
           {
+            "label": "Negeri Sembilan Malay"
+          },
+          {
             "label": "Nepali"
+          },
+          {
+            "label": "Nepali (individual language)"
           },
           {
             "label": "Newari"
@@ -5798,13 +6047,31 @@
             "label": "Nogai"
           },
           {
+            "label": "North Azerbaijani"
+          },
+          {
+            "label": "North Mesopotamian Arabic"
+          },
+          {
+            "label": "North Moluccan Malay"
+          },
+          {
             "label": "Northern Frisian"
+          },
+          {
+            "label": "Northern Kurdish"
           },
           {
             "label": "Northern Ndebele"
           },
           {
+            "label": "Northern Ping Chinese"
+          },
+          {
             "label": "Northern Sami"
+          },
+          {
+            "label": "Northern Uzbek"
           },
           {
             "label": "Norwegian"
@@ -5864,6 +6131,15 @@
             "label": "Old Provençal (to 1500)"
           },
           {
+            "label": "Omani Arabic"
+          },
+          {
+            "label": "Orang Kanaq"
+          },
+          {
+            "label": "Orang Seletar"
+          },
+          {
             "label": "Oriya"
           },
           {
@@ -5900,7 +6176,16 @@
             "label": "Pashto, Pushto"
           },
           {
+            "label": "Pattani Malay"
+          },
+          {
             "label": "Pedi"
+          },
+          {
+            "label": "Pekal"
+          },
+          {
+            "label": "Peripheral Mongolian"
           },
           {
             "label": "Persian (Farsi)"
@@ -5916,6 +6201,9 @@
           },
           {
             "label": "Portuguese"
+          },
+          {
+            "label": "Pu-Xian Chinese"
           },
           {
             "label": "Pāli"
@@ -5942,13 +6230,25 @@
             "label": "Romany"
           },
           {
+            "label": "Russia Buriat"
+          },
+          {
             "label": "Russian"
+          },
+          {
+            "label": "Sabah Malay"
+          },
+          {
+            "label": "Saidi Arabic"
           },
           {
             "label": "Samaritan Aramaic"
           },
           {
             "label": "Samoan"
+          },
+          {
+            "label": "Sanaani Arabic"
           },
           {
             "label": "Sandawe"
@@ -5969,6 +6269,9 @@
             "label": "Sasak"
           },
           {
+            "label": "Sassarese Sardinian"
+          },
+          {
             "label": "Scots"
           },
           {
@@ -5982,6 +6285,12 @@
           },
           {
             "label": "Shan"
+          },
+          {
+            "label": "Shaojiang Chinese"
+          },
+          {
+            "label": "Shihhi Arabic"
           },
           {
             "label": "Shona"
@@ -6000,6 +6309,9 @@
           },
           {
             "label": "Sinhala, Sinhalese"
+          },
+          {
+            "label": "Sinte Romani"
           },
           {
             "label": "Skolt Sami"
@@ -6023,10 +6335,19 @@
             "label": "Soninke"
           },
           {
+            "label": "South Azerbaijani"
+          },
+          {
             "label": "Southern Altai"
           },
           {
+            "label": "Southern Kurdish"
+          },
+          {
             "label": "Southern Ndebele"
+          },
+          {
+            "label": "Southern Ping Chinese"
           },
           {
             "label": "Southern Sami"
@@ -6035,13 +6356,34 @@
             "label": "Southern Sotho"
           },
           {
+            "label": "Southern Uzbek"
+          },
+          {
             "label": "Spanish, Castilian"
           },
           {
             "label": "Sranan Tongo"
           },
           {
+            "label": "Standard Arabic"
+          },
+          {
+            "label": "Standard Estonian"
+          },
+          {
+            "label": "Standard Latvian"
+          },
+          {
+            "label": "Standard Malay"
+          },
+          {
             "label": "Standard Moroccan Tamazight"
+          },
+          {
+            "label": "Sudanese Arabic"
+          },
+          {
+            "label": "Sudanese Creole Arabic"
           },
           {
             "label": "Sukuma"
@@ -6059,6 +6401,9 @@
             "label": "Swahili"
           },
           {
+            "label": "Swahili (individual language)"
+          },
+          {
             "label": "Swati"
           },
           {
@@ -6071,6 +6416,9 @@
             "label": "Syriac"
           },
           {
+            "label": "Ta'izzi-Adeni Arabic"
+          },
+          {
             "label": "Tagalog"
           },
           {
@@ -6078,6 +6426,9 @@
           },
           {
             "label": "Tajik"
+          },
+          {
+            "label": "Tajiki Arabic"
           },
           {
             "label": "Tamashek"
@@ -6090,6 +6441,12 @@
           },
           {
             "label": "Telugu"
+          },
+          {
+            "label": "Temuan"
+          },
+          {
+            "label": "Tenggarong Kutai Malay"
           },
           {
             "label": "Tereno"
@@ -6134,6 +6491,9 @@
             "label": "Tonga (Tonga Islands)"
           },
           {
+            "label": "Tosk Albanian"
+          },
+          {
             "label": "Tsimshian"
           },
           {
@@ -6144,6 +6504,9 @@
           },
           {
             "label": "Tumbuka"
+          },
+          {
+            "label": "Tunisian Arabic"
           },
           {
             "label": "Turkish"
@@ -6185,13 +6548,22 @@
             "label": "Upper Sorbian"
           },
           {
+            "label": "Urak Lawoi'"
+          },
+          {
             "label": "Urdu"
           },
           {
             "label": "Uzbek"
           },
           {
+            "label": "Uzbeki Arabic"
+          },
+          {
             "label": "Vai"
+          },
+          {
+            "label": "Vedic Sanskrit"
           },
           {
             "label": "Venda"
@@ -6200,10 +6572,16 @@
             "label": "Vietnamese"
           },
           {
+            "label": "Vlax Romani"
+          },
+          {
             "label": "Volapük"
           },
           {
             "label": "Votic"
+          },
+          {
+            "label": "Võro"
           },
           {
             "label": "Walloon"
@@ -6218,7 +6596,16 @@
             "label": "Welsh"
           },
           {
+            "label": "Welsh Romani"
+          },
+          {
             "label": "Western Frisian"
+          },
+          {
+            "label": "Western Mari"
+          },
+          {
+            "label": "Western Yiddish"
           },
           {
             "label": "Wolaytta"
@@ -6227,7 +6614,13 @@
             "label": "Wolof"
           },
           {
+            "label": "Wu Chinese"
+          },
+          {
             "label": "Xhosa"
+          },
+          {
+            "label": "Xiang Chinese"
           },
           {
             "label": "Yakut"
@@ -6240,6 +6633,9 @@
           },
           {
             "label": "Yoruba"
+          },
+          {
+            "label": "Yue Chinese"
           },
           {
             "label": "Zapotec"

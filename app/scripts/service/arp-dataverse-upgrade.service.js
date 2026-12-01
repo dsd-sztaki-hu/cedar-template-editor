@@ -49,9 +49,177 @@ define([
             'wak wal war was wel wen wln wol xal xho yao yap yid yor ypk zap zbl zen zgh zha zho znd zul zun ' +
             'zxx zza'
         ).split(' '));
-        // Controlled vocabularies ARP shortens: block -> field -> the identifiers ARP keeps.
+        // The individual languages of some macrolanguages that ARP offers too, by ISO 639-3 code.
+        // Source: tests/node/fixtures/arp-upgrade/shortlist.tsv (keep the two the same).
+        // Most of them are values of the official citation block. ARP adds the ones that are not
+        // (vro, src, hnm, luh, sjc) itself, with these names.
+        const ISO_639_3_SHORTLIST = {
+            // Arabic (ara)
+            aao: 'Algerian Saharan Arabic',
+            abh: 'Tajiki Arabic',
+            abv: 'Baharna Arabic',
+            acm: 'Mesopotamian Arabic',
+            acq: 'Ta\'izzi-Adeni Arabic',
+            acw: 'Hijazi Arabic',
+            acx: 'Omani Arabic',
+            acy: 'Cypriot Arabic',
+            adf: 'Dhofari Arabic',
+            aeb: 'Tunisian Arabic',
+            aec: 'Saidi Arabic',
+            afb: 'Gulf Arabic',
+            apc: 'Levantine Arabic',
+            apd: 'Sudanese Arabic',
+            arb: 'Standard Arabic',
+            arq: 'Algerian Arabic',
+            ars: 'Najdi Arabic',
+            ary: 'Moroccan Arabic',
+            arz: 'Egyptian Arabic',
+            auz: 'Uzbeki Arabic',
+            avl: 'Eastern Egyptian Bedawi Arabic',
+            ayh: 'Hadrami Arabic',
+            ayl: 'Libyan Arabic',
+            ayn: 'Sanaani Arabic',
+            ayp: 'North Mesopotamian Arabic',
+            pga: 'Sudanese Creole Arabic',
+            shu: 'Chadian Arabic',
+            ssh: 'Shihhi Arabic',
+            // Azerbaijani (aze)
+            azb: 'South Azerbaijani',
+            azj: 'North Azerbaijani',
+            // Buriat (bua)
+            bxm: 'Mongolia Buriat',
+            bxr: 'Russia Buriat',
+            bxu: 'China Buriat',
+            // Mari (Russia) (chm)
+            mhr: 'Eastern Mari',
+            mrj: 'Western Mari',
+            // Estonian (est)
+            ekk: 'Standard Estonian',
+            vro: 'Võro',
+            // Persian (fas)
+            pes: 'Iranian Persian',
+            prs: 'Dari',
+            // Judeo-Arabic (jrb)
+            aju: 'Judeo-Moroccan Arabic',
+            jye: 'Judeo-Yemeni Arabic',
+            yhd: 'Judeo-Iraqi Arabic',
+            yud: 'Judeo-Tripolitanian Arabic',
+            // Kurdish (kur)
+            ckb: 'Central Kurdish',
+            kmr: 'Northern Kurdish',
+            sdh: 'Southern Kurdish',
+            // Latvian (lav)
+            ltg: 'Latgalian',
+            lvs: 'Standard Latvian',
+            // Mongolian (mon)
+            khk: 'Halh Mongolian',
+            mvf: 'Peripheral Mongolian',
+            // Malay (macrolanguage) (msa)
+            bjn: 'Banjar',
+            btj: 'Bacanese Malay',
+            bve: 'Berau Malay',
+            bvu: 'Bukit Malay',
+            coa: 'Cocos Islands Malay',
+            dup: 'Duano',
+            hji: 'Haji',
+            jak: 'Jakun',
+            jax: 'Jambi Malay',
+            kvb: 'Kubu',
+            kvr: 'Kerinci',
+            kxd: 'Brunei',
+            lce: 'Loncong',
+            lcf: 'Lubu',
+            liw: 'Col',
+            max: 'North Moluccan Malay',
+            meo: 'Kedah Malay',
+            mfa: 'Pattani Malay',
+            mfb: 'Bangka',
+            mqg: 'Kota Bangun Kutai Malay',
+            msi: 'Sabah Malay',
+            mui: 'Musi',
+            orn: 'Orang Kanaq',
+            ors: 'Orang Seletar',
+            pel: 'Pekal',
+            pse: 'Central Malay',
+            tmw: 'Temuan',
+            urk: 'Urak Lawoi\'',
+            vkk: 'Kaur',
+            vkt: 'Tenggarong Kutai Malay',
+            xmm: 'Manado Malay',
+            zlm: 'Malay (individual language)',
+            zmi: 'Negeri Sembilan Malay',
+            zsm: 'Standard Malay',
+            // Nepali (macrolanguage) (nep)
+            dty: 'Dotyali',
+            npi: 'Nepali (individual language)',
+            // Romany (rom)
+            rmc: 'Carpathian Romani',
+            rmf: 'Kalo Finnish Romani',
+            rml: 'Baltic Romani',
+            rmn: 'Balkan Romani',
+            rmo: 'Sinte Romani',
+            rmw: 'Welsh Romani',
+            rmy: 'Vlax Romani',
+            // Sanskrit (san)
+            cls: 'Classical Sanskrit',
+            vsn: 'Vedic Sanskrit',
+            // Albanian (sqi)
+            aae: 'Arbëreshë Albanian',
+            aat: 'Arvanitika Albanian',
+            aln: 'Gheg Albanian',
+            als: 'Tosk Albanian',
+            // Sardinian (srd)
+            sdc: 'Sassarese Sardinian',
+            sdn: 'Gallurese Sardinian',
+            src: 'Logudorese Sardinian',
+            sro: 'Campidanese Sardinian',
+            // Swahili (macrolanguage) (swa)
+            swc: 'Congo Swahili',
+            swh: 'Swahili (individual language)',
+            // Syriac (syr)
+            aii: 'Assyrian Neo-Aramaic',
+            cld: 'Chaldean Neo-Aramaic',
+            // Uzbek (uzb)
+            uzn: 'Northern Uzbek',
+            uzs: 'Southern Uzbek',
+            // Yiddish (yid)
+            ydd: 'Eastern Yiddish',
+            yih: 'Western Yiddish',
+            // Chinese (zho)
+            cdo: 'Min Dong Chinese',
+            cjy: 'Jinyu Chinese',
+            cmn: 'Mandarin Chinese',
+            cnp: 'Northern Ping Chinese',
+            cpx: 'Pu-Xian Chinese',
+            csp: 'Southern Ping Chinese',
+            czh: 'Huizhou Chinese',
+            czo: 'Min Zhong Chinese',
+            gan: 'Gan Chinese',
+            hak: 'Hakka Chinese',
+            hnm: 'Hainanese',
+            hsn: 'Xiang Chinese',
+            luh: 'Leizhou Chinese',
+            lzh: 'Literary Chinese',
+            mnp: 'Min Bei Chinese',
+            nan: 'Min Nan Chinese',
+            sjc: 'Shaojiang Chinese',
+            wuu: 'Wu Chinese',
+            yue: 'Yue Chinese',
+            // Zaza (zza)
+            diq: 'Dimli (individual language)',
+            kiu: 'Kirmanjki (individual language)'
+        };
+        // Controlled vocabularies ARP shortens: block -> field -> {codes: the identifiers ARP keeps,
+        // extra: {code: label} values ARP offers even where the official block has no value with that identifier}.
         // Values without an identifier, like "Not applicable", are always kept.
-        const RESTRICTED_VOCABULARIES = {citation: {language: ISO_639_2}};
+        const RESTRICTED_VOCABULARIES = {
+            citation: {
+                language: {
+                    codes: new Set(Array.from(ISO_639_2).concat(Object.keys(ISO_639_3_SHORTLIST))),
+                    extra: ISO_639_3_SHORTLIST
+                }
+            }
+        };
 
         return {
             inspectStart: inspectStart,
@@ -189,16 +357,74 @@ define([
             });
         }
 
-        // The official TSV without the vocabulary values ARP does not offer (see RESTRICTED_VOCABULARIES)
+        // The official TSV as ARP offers it (see RESTRICTED_VOCABULARIES): without the vocabulary values ARP
+        // does not offer, and with the extra values ARP adds where the block has no value with that identifier.
+        // Running it again on its own result changes nothing.
         function restrictOfficialTsv(block, tsv) {
             const restricted = RESTRICTED_VOCABULARIES[block];
             if (!restricted) {
                 return tsv;
             }
-            return vocabularyRows(tsv, function (row) {
+            const lines = vocabularyRows(tsv, function (row) {
                 const allowed = restricted[row.field];
-                return !allowed || !row.identifier || allowed.has(row.identifier);
-            }).join('\n');
+                return !allowed || !row.identifier || allowed.codes.has(row.identifier);
+            });
+            Object.keys(restricted).forEach(function (field) {
+                addExtraRows(lines, field, restricted[field].extra || {});
+            });
+            return lines.join('\n');
+        }
+
+        // Adds a vocabulary row for every extra {code: label} that is not an identifier of the field yet.
+        // A new row goes where its label sorts among the values with an identifier, and the display order
+        // of the field's values is numbered again, so the converted template has them in that order.
+        function addExtraRows(lines, field, extra) {
+            const rowsOf = function () {
+                const rows = [];
+                let inVocabulary = false;
+                lines.forEach(function (line, index) {
+                    const cells = line.replace(/\r$/, '').split('\t');
+                    if (cells[0].indexOf('#') === 0) {
+                        inVocabulary = cells[0] === '#controlledVocabulary';
+                    } else if (inVocabulary && cells[1] === field) {
+                        rows.push({index: index, value: cells[2], identifier: cells[3]});
+                    }
+                });
+                return rows;
+            };
+            const rows = rowsOf();
+            if (rows.length === 0) {
+                return;
+            }
+            const identifiers = new Set(rows.map(function (row) {
+                return row.identifier;
+            }));
+            const missing = Object.keys(extra).filter(function (code) {
+                return !identifiers.has(code);
+            });
+            if (missing.length === 0) {
+                return;
+            }
+            const lineEnd = /\r$/.test(lines[rows[0].index]) ? '\r' : '';
+            missing.forEach(function (code) {
+                const label = extra[code];
+                const current = rowsOf();
+                const next = current.find(function (row) {
+                    return row.identifier && row.value > label;
+                });
+                const last = current.filter(function (row) {
+                    return row.identifier;
+                }).pop();
+                const at = next ? next.index : (last ? last.index + 1 : current[current.length - 1].index + 1);
+                lines.splice(at, 0, ['', field, label, code, ''].join('\t') + lineEnd);
+            });
+            let order = Number(lines[rows[0].index].replace(/\r$/, '').split('\t')[4]) || 0;
+            rowsOf().forEach(function (row) {
+                const end = /\r$/.test(lines[row.index]) ? '\r' : '';
+                const cells = lines[row.index].replace(/\r$/, '').split('\t');
+                cells[4] = String(order++);
+                lines[row.index] = cells.join('\t') + end;
+            });
         }
 
         // The values ARP offers for each restricted field of the block: {field name: [labels]}
@@ -337,9 +563,9 @@ define([
             });
         }
 
-        // Removes the vocabulary values ARP does not offer from the templates (see RESTRICTED_VOCABULARIES).
-        // The values ARP offers are the ones of the official block at the tag.
-        // Returns one {entry, block, change} for every field that lost values.
+        // Removes the vocabulary values ARP does not offer from the templates and adds the ones they lack
+        // (see RESTRICTED_VOCABULARIES). The values ARP offers are the ones of the official block at the tag.
+        // Returns one {entry, block, change} for every field that lost or gained values.
         async function restrictDrafts(entries, tag) {
             const official = await loadOfficialBlocks(tag);
             const changes = [];
@@ -353,10 +579,12 @@ define([
                 const values = restrictedValues(block, official[block]);
                 Object.keys(values).forEach(function (field) {
                     const result = merge.restrictLiterals(entry.json, field, values[field]);
-                    if (result.removed.length > 0) {
+                    const added = merge.addMissingLiterals(entry.json, field, values[field]).added;
+                    if (result.removed.length > 0 || added.length > 0) {
                         entry.changed = true;
                         changes.push({entry: entry, block: block, change: {
-                            kind: 'restrictedLiterals', name: field, removed: result.removed.length, kept: result.kept
+                            kind: 'restrictedLiterals', name: field, removed: result.removed.length,
+                            added: added.length, kept: result.kept + added.length
                         }});
                     }
                 });
