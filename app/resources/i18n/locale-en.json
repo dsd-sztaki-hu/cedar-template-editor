@@ -1093,7 +1093,8 @@
           "editedValue": "{{name}}: {{path}} changes from '{{from}}' to '{{to}}'",
           "addedLiteral": "{{name}}: new value '{{label}}'",
           "orderChanged": "The fields of {{parent}} get the official order",
-          "restrictedLiterals": "{{name}}: only the ISO 639-2 values and the ARP shortlist are kept, {{removed}} removed, {{added}} added, {{kept}} left"
+          "restrictedLiterals": "{{name}}: only the ISO 639-2 values and the ARP shortlist are kept, {{removed}} removed, {{added}} added, {{kept}} left",
+          "hunTranslations": "{{name}}: {{added}} Hungarian texts added from the language pack"
         },
         "keptArp": {
           "editedValue": "{{name}}: {{path}} stays '{{current}}'. The official value is now '{{to}}'",
@@ -1118,6 +1119,7 @@
         "empty": "There are no templates, elements, or fields in the folder.",
         "officialLoad": "Could not load the official metadata blocks of Dataverse {{tag}} from GitHub (status {{status}}). Check that this release exists.",
         "convert": "Dataverse could not convert the official block {{block}} of {{tag}}. Check that the ARP Dataverse is running.",
+        "translate": "Dataverse could not add the Hungarian texts of the language pack to '{{name}}'. Check that the ARP Dataverse is running.",
         "validation": "The template '{{name}}' did not pass the Dataverse validation. It was saved as a draft, so you can open and fix it.",
         "backend": "A backend call failed. See the error message for the details.",
         "save": "There was an error while saving an upgraded resource!<br /><br />VIEW TECHNICAL DETAILS!",

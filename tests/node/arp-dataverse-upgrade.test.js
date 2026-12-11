@@ -90,6 +90,10 @@ const {createChecks} = require('./arp-upgrade-checks');
 const FIXTURES = path.join(__dirname, 'fixtures', 'arp-upgrade');
 const fs = require('fs');
 const CONVERT_URL = process.env.ARP_CONVERT_URL || 'http://localhost:8080/api/arp/convertTsvToCedarTemplate';
+// Without ARP_TRANSLATE_URL (e.g. http://localhost:8080/api/arp/addHunTranslations) the language pack is faked:
+// every template gets the Hungarian name 'HU <schema:name>' once.
+const TRANSLATE_URL = process.env.ARP_TRANSLATE_URL || null;
+const FAKE_HUN_PREFIX = 'HU ';
 
 const OFFICIAL_TAGS = ['v6.9', 'v6.10.1', 'v6.11', 'v6.12.1'];
 const TARGETS = ['6.10.1', '6.11', '6.12.1'];
@@ -118,8 +122,35 @@ async function main() {
                 });
                 return;
             }
+            if (request.url.indexOf('addHunTranslations') >= 0) {
+                translate(request).then(function (data) {
+                    succeed({data: data});
+                }).catch(function () {
+                    fail({});
+                });
+                return;
+            }
             succeed({data: {}});
         }
+    };
+    const translate = async function (request) {
+        if (TRANSLATE_URL) {
+            const response = await fetch(TRANSLATE_URL + request.url.substring(request.url.indexOf('?')), {
+                method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(request.data)
+            });
+            if (!response.ok) {
+                throw new Error('addHunTranslations failed: ' + response.status);
+            }
+            return response.json();
+        }
+        const resource = copy(request.data);
+        const isTemplateJson = /Template$/.test(resource['@type'] || '');
+        // The converted fixtures may already have a hunName from the local language pack: only the fake one counts
+        if (!isTemplateJson || String(resource.hunName || '').indexOf(FAKE_HUN_PREFIX) === 0) {
+            return {resource: resource, added: 0};
+        }
+        resource.hunName = FAKE_HUN_PREFIX + resource['schema:name'];
+        return {resource: resource, added: 1};
     };
     const UrlService = {
         dataverseMdbListUrl: function (tag) {
@@ -130,6 +161,9 @@ async function main() {
         },
         arpConvertTsvToCedarTemplate: function () {
             return CONVERT_URL;
+        },
+        arpAddHunTranslations: function (mdbName) {
+            return 'addHunTranslations?mdbName=' + encodeURIComponent(mdbName);
         }
     };
     const serviceFor = function (cedar) {
@@ -178,6 +212,10 @@ async function main() {
     Object.keys(templates).forEach(function (block) {
         before[block] = checks.restrictedCopy(templates[block].json,
             service.restrictedValues(block, official['v6.9'][block].tsv));
+        if (!TRANSLATE_URL) {
+            // 6.9.0 is published with the Hungarian texts of the (fake) language pack
+            before[block].hunName = FAKE_HUN_PREFIX + before[block]['schema:name'];
+        }
     });
 
     const preview = await service.preview(root, '6.9.0', TARGETS);
@@ -185,6 +223,17 @@ async function main() {
     check(preview.map(function (report) { return report.version; }).join(',') === '6.9.0,6.10.1,6.11.0,6.12.1',
         'the preview starts with 6.9.0');
     checks.checkPreview(preview);
+    if (!TRANSLATE_URL) {
+        const translatedIn = function (report) {
+            return report.blocks.filter(function (block) {
+                return block.applied.some(function (change) { return change.kind === 'hunTranslations'; });
+            }).length;
+        };
+        check(translatedIn(preview[0]) === blockNames.length,
+            'the preview adds the Hungarian texts to every template in the first version, found ' + translatedIn(preview[0]));
+        check(preview.slice(1).every(function (report) { return translatedIn(report) === 0; }),
+            'the preview adds the Hungarian texts only once');
+    }
 
     const reports = await service.run({'@id': root, 'schema:name': 'Dataverse'}, '6.9.0', TARGETS);
     console.log('Run: ' + reports.map(function (report) {
@@ -202,6 +251,14 @@ async function main() {
     check(reports[0].version === '6.9.0' && reports[0].blocks.some(function (block) {
         return block.block === 'citation';
     }), 'the run starts by publishing 6.9.0 with only the allowed citation languages');
+    if (!TRANSLATE_URL) {
+        const published = checks.templatesIn(root);
+        const untranslated = Object.keys(published).filter(function (block) {
+            return published[block].json.hunName !== FAKE_HUN_PREFIX + published[block].json['schema:name'];
+        });
+        check(untranslated.length === 0, 'every published template has the Hungarian name of the language pack' +
+            (untranslated.length ? ', missing: ' + untranslated.join(', ') : ''));
+    }
     checks.checkRun({
         startedFromDrafts: true,
         home: 'home', root: root, blockNames: blockNames, before: before, preview: preview,

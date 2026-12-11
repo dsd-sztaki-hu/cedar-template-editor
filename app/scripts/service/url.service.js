@@ -84,6 +84,11 @@ define([
       return arpService + "/convertTsvToCedarTemplate";
     };
 
+    // Adds the Hungarian texts of the Dataverse language pack of the block to a template or element
+    service.arpAddHunTranslations = function (mdbName) {
+      return arpService + "/addHunTranslations?mdbName=" + encodeURIComponent(mdbName);
+    };
+
     // The official metadata block TSVs of a Dataverse release tag, e.g. "v6.11"
     service.dataverseMdbBaseUrl = function (tag) {
       return "https://raw.githubusercontent.com/" + dataverseMdbRepo + "/" + tag + "/scripts/api/data/metadatablocks";

@@ -11,7 +11,8 @@ define([
 
     // Walks a CEDAR folder through a list of Dataverse versions.
     // For every version it archives and drafts the folder, merges the changes of the official
-    // metadata blocks into the drafts, validates the changed templates and publishes the folder.
+    // metadata blocks into the drafts, adds the missing Hungarian texts of the Dataverse language pack,
+    // validates the changed templates and publishes the folder.
     //
     // The functions reject with an error that has a messageKey (and messageParams) when this service
     // found the problem. Errors of backend calls are shown by arpService and passed on as they are.
@@ -458,6 +459,19 @@ define([
             });
         }
 
+        // Dataverse adds the Hungarian texts of the language pack of the block wherever the resource has none.
+        // Resolves to {resource, added}.
+        function addHunTranslations(json, block) {
+            const request = HttpBuilderService.post(UrlService.arpAddHunTranslations(block), json);
+            return new Promise(function (resolve, reject) {
+                AuthorizedBackendService.doCall(request, function (response) {
+                    resolve(response.data);
+                }, function () {
+                    reject(upgradeError('translate', {name: json['schema:name']}));
+                });
+            });
+        }
+
         // ---------- the resources of the folder ----------
 
         // Every template, element and field below the folder.
@@ -546,6 +560,8 @@ define([
             }
             // Also when the block did not change: the drafts may still have values ARP does not offer
             await restrictInto(report, entries, nextTag);
+            // and may still lack the Hungarian texts of the language pack
+            await translateInto(report, entries);
             return report;
         }
 
@@ -590,6 +606,60 @@ define([
                 });
             });
             return changes;
+        }
+
+        // Adds the missing Hungarian texts (hunName, hunLabel, hunDescription) from the Dataverse language pack
+        // to the templates and to the standalone elements in their folders, so the published versions carry them.
+        // Texts the resources already have are kept. Returns one {entry, template, block, change} for every
+        // resource that got texts.
+        async function translateDrafts(entries) {
+            const jobs = [];
+            const seen = new Set();
+            entries.filter(function (entry) {
+                return isTemplate(entry) && entry.json && entry.json['schema:identifier'];
+            }).forEach(function (template) {
+                entries.filter(function (entry) {
+                    return entry === template || (!isTemplate(entry) && entry.folderIds.includes(template.folderId));
+                }).forEach(function (entry) {
+                    // An element in the folder of more than one template is translated once
+                    if (!seen.has(entry)) {
+                        seen.add(entry);
+                        jobs.push({entry: entry, template: template, block: template.json['schema:identifier']});
+                    }
+                });
+            });
+            const changes = [];
+            await forEachBatch(jobs, async function (job) {
+                await loadJson(job.entry);
+                const result = await addHunTranslations(job.entry.json, job.block);
+                if (result && result.added > 0) {
+                    job.entry.json = result.resource;
+                    job.entry.changed = true;
+                    changes.push({entry: job.entry, template: job.template, block: job.block, change: {
+                        kind: 'hunTranslations', name: result.resource['schema:name'], added: result.added
+                    }});
+                }
+            });
+            return changes;
+        }
+
+        // Translates the drafts and adds the changes to the block reports of the version report.
+        // An element that got texts is listed among the updated resources of its template too.
+        async function translateInto(report, entries) {
+            (await translateDrafts(entries)).forEach(function (translated) {
+                let blockReport = report.blocks.find(function (item) {
+                    return item.templateId === translated.template.json['@id'];
+                });
+                if (!blockReport) {
+                    blockReport = blockReportOf(translated.block, translated.template);
+                    report.blocks.push(blockReport);
+                }
+                blockReport.applied.push(translated.change);
+                if (translated.entry !== translated.template
+                    && !blockReport.updatedResources.includes(translated.change.name)) {
+                    blockReport.updatedResources.push(translated.change.name);
+                }
+            });
         }
 
         function blockReportOf(block, template) {
@@ -769,6 +839,7 @@ define([
             if (start.state === 'unpublished') {
                 const report = {version: toPavVersion(versions[0]), blocks: [], missingTemplates: []};
                 await restrictInto(report, entries, toTag(versions[0]));
+                await translateInto(report, entries);
                 reports.push(report);
             }
             for (let index = 1; index < versions.length; index++) {
@@ -803,24 +874,27 @@ define([
         }
 
         // Makes the current version from drafts that were never published: keeps only the values ARP offers,
-        // e.g. the ISO 639-2 languages, and publishes everything as that version
+        // e.g. the ISO 639-2 languages, adds the Hungarian texts of the language pack and publishes everything
+        // as that version
         async function startStep(folderId, currentVersion, onProgress) {
             const version = toPavVersion(currentVersion);
             onProgress('restrict', version);
-            const templates = (await listTree(folderId)).filter(isTemplate);
+            const entries = await listTree(folderId);
+            const templates = entries.filter(isTemplate);
             await forEachBatch(templates, loadJson);
             await forEachBatch(templates, function (template) {
                 return restoreIdentifier(template, false);
             });
             const report = {version: version, blocks: [], missingTemplates: []};
             await restrictInto(report, templates, toTag(currentVersion));
-            const changed = templates.filter(function (entry) {
+            await translateInto(report, entries);
+            const changed = entries.filter(function (entry) {
                 return entry.changed;
             });
             await forEachBatch(changed, saveEntry);
 
             onProgress('validate', version);
-            await forEachBatch(changed, validate);
+            await forEachBatch(changed.filter(isTemplate), validate);
 
             onProgress('publish', version);
             await publish(folderId, version);
